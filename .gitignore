@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+dist/
+dist-ssr/
+.env.local
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+*.log
+*.sql
+*.zip
+wp-config.php
+.DS_Store
