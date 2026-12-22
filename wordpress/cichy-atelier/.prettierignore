@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-demo/
+dist-ssr/
+site/
+public/
+package-lock.json
+scripts/studies.ts
+wordpress/cichy-atelier/site/

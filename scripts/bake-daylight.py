@@ -138,7 +138,10 @@ for i, room in enumerate(PLAN["rooms"]):
         for x in (-1.62, 1.66):
             solid(room, (.65, .49, .59), (x, .266, -2.402), oak)
     else:
-        solid(room, (1.63, .51, .92), (.08, .3, -.83), stone)
+        bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=.625, radius2=.886, depth=.62,
+                                        location=point(room, .08, .31, -.83), rotation=(0, 0, -.23))
+        bpy.context.object.scale.y = .62
+        bpy.context.object.data.materials.append(stone)
         solid(room, (.39, .055, .39), (1.19, .41, -.55), oak)
         solid(room, (.66, .61, 2.5), (2.89, .494, -.92), oak)
 

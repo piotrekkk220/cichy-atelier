@@ -1,6 +1,6 @@
 <?php
-defined( 'ABSPATH' ) || exit;
-add_action( 'after_setup_theme', function () {
-    add_theme_support( 'post-thumbnails' );
-    add_theme_support( 'html5', array( 'gallery', 'caption', 'script', 'style' ) );
-} );
+defined('ABSPATH') || exit();
+
+require_once get_template_directory() . '/inc/theme/setup.php';
+require_once get_template_directory() . '/inc/theme/assets.php';
+require_once get_template_directory() . '/inc/content/contact.php';

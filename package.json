@@ -4,15 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "tsc --noEmit",
+    "check": "npm run typecheck",
     "build": "npm run check && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "build:wp": "npm run check && vite build --base=/wp-content/themes/cichy-atelier/site/ && vite build --base=/wp-content/themes/cichy-atelier/site/ --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs"
+    "build:demo": "npm run check && vite build --mode demo --base=/realizacje/atelier-formy/ --outDir dist-demo && vite build --mode demo --base=/realizacje/atelier-formy/ --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs --demo",
+    "build:wp": "npm run check && vite build --base=/wp-content/themes/cichy-atelier/site/ && vite build --base=/wp-content/themes/cichy-atelier/site/ --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
-    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0"

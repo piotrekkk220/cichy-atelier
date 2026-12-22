@@ -1,47 +1,46 @@
 # Cichy Atelier
 
-A Polish-language concept site for an interior design studio. Visitors can browse projects and walk through a four-room house in the browser. The room controls let someone jump directly from the living room to the kitchen, bedroom or bathroom.
+An architecture portfolio with a bilingual project gallery and a guided walk through a four-room interior.
 
-![Cichy Atelier homepage rendered from this repository](docs/preview.jpg)
+## Live demo
 
-## Try it locally
+[Open in LocalWP](http://arch-wnetrz.local/) · Requires the matching local site. The screenshots below work directly on GitHub.
 
-Use Node.js 24 and npm. The site runs independently of WordPress.
+## Technologies
 
-```sh
-git clone https://github.com/piotrekkk220/cichy-atelier.git
-cd cichy-atelier
-npm ci
-npm run dev
-```
+WordPress · PHP · React · TypeScript · Three.js · Vite · Blender
 
-Open the local address printed by Vite. Scroll to the tour and select a room. On a phone, swipe horizontally to change rooms. The 3D view requires WebGL 2. Visitors can skip the tour and continue to the services and contact sections.
+## Features
 
-## Where to start reading
+- Eight pre-rendered pages covering two languages
+- Room selection through scrolling, keyboard controls and touch gestures
+- Static gallery fallback without WebGL 2 and reduced-motion support
 
-| Feature | Implementation |
+## Technical challenge
+
+The [viewer](src/three/viewer.ts) uses baked daylight and separate mobile rendering settings to keep the walkthrough practical on smaller devices. The [scene notes](SCENE.md) describe the assets, lighting pipeline and sources.
+
+## Screenshots
+
+| Desktop | Mobile |
 | --- | --- |
-| Navigation | [Tour.tsx](src/Tour.tsx) coordinates room selection, touch gestures and scroll position. |
-| Scene | [floorplan.json](src/three/floorplan.json) defines the layout. [model.ts](src/three/model.ts) builds the interior and [viewer.ts](src/three/viewer.ts) manages the Three.js camera and rendering. |
-| Performance | [HouseViewport.tsx](src/HouseViewport.tsx) handles the 3D viewport. The viewer loads separately from the main React bundle. |
-| Motion | [motion.ts](src/motion.ts) uses GSAP for scroll effects. The site respects the reduced-motion preference. |
-| Initial HTML | [prerender.mjs](scripts/prerender.mjs) writes the rendered React markup into the production HTML. |
+| ![Cichy Atelier desktop](docs/desktop.jpg) | <img src="docs/mobile.jpg" width="220" alt="Cichy Atelier mobile"> |
 
-## Production preview
+## Performance
 
-```sh
-npm run build
-npm run preview
-```
+- [ ] Lighthouse — add a dated screenshot with the URL and device profile.
+- [ ] PageSpeed Insights — add the measurement date, public URL and mobile and desktop screenshots.
 
-The build runs the TypeScript check, builds the browser and server bundles, and prerenders the site into `dist/`. Use `npm run check` for type checking alone.
+## Installation
 
-For WordPress, run `npm run build:wp`. Copy [the theme](wordpress/cichy-atelier/) to `wp-content/themes/cichy-atelier/` and place the contents of `dist/` in its `site/` subdirectory. Activate the theme in WordPress. This snapshot follows the source project and may differ from later changes to the local WordPress build.
+Run `npm ci` and `npm run build:wp` from the repository root. Copy [wordpress/cichy-atelier](wordpress/cichy-atelier/) to wp-content/themes/cichy-atelier. Copy the contents of dist into the theme’s site directory. Activate the theme. Preserve the lang and projekt URL parameters in cache keys. Configure the contact address in the PHP handler and VITE_CONTACT_EMAIL before testing mail. Defaults are reserved test addresses.
 
-## Contact form
+The repository excludes the database, user uploads, credentials and site configuration.
 
-The default demo downloads a draft email as an `.eml` file. To open the visitor's email client instead, copy `.env.example` to `.env.local`, set `VITE_CONTACT_EMAIL` to a public contact address and restart Vite. The visitor sends the email from their own mail app.
+## Manual check
 
-## Credits
+Open a project in both languages and select rooms with the keyboard. Check the static gallery on a device without WebGL 2.
 
-Portfolio project by **Piotr Okonek**, developed with AI assistance. See the [technical notes and asset credits](docs/technical-notes.pl.md) for the lighting workflow, photographs, models and materials.
+## Author
+
+[Piotr Okonek](https://github.com/piotrekkk220)
