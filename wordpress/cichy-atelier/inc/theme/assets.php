@@ -2,6 +2,10 @@
 defined('ABSPATH') || exit();
 
 function cichy_atelier_get_page(): array {
+    static $page;
+    if (isset($page)) {
+        return $page;
+    }
     $project = $_GET['projekt'] ?? '';
     $suffix = in_array($project, ['dom', 'stol', 'cisza'], true) ? '-' . $project : '';
     if (($_GET['lang'] ?? '') === 'en') {
@@ -19,5 +23,5 @@ function cichy_atelier_get_page(): array {
         return [];
     }
 
-    return ['head' => $parts[1], 'content' => $parts[2]];
+    return $page = ['head' => $parts[1], 'content' => $parts[2]];
 }

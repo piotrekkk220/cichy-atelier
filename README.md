@@ -26,6 +26,12 @@ The [viewer](src/three/viewer.ts) uses baked daylight and separate mobile render
 | --- | --- |
 | ![Cichy Atelier desktop](docs/desktop.jpg) | <img src="docs/mobile.jpg" width="220" alt="Cichy Atelier mobile"> |
 
+## Technical SEO
+
+The [WordPress integration](wordpress/cichy-atelier/inc/seo/metadata.php) uses the pre-rendered titles and descriptions for Polish and English pages. Canonical URLs preserve the selected project and language. The XML sitemap lists both versions of the home page and each of the three projects.
+
+Check `/?lang=en&projekt=dom` for its canonical link, language alternatives and JSON-LD.
+
 ## Performance
 
 - [ ] Lighthouse — add a dated screenshot with the URL and device profile.
