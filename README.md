@@ -4,7 +4,9 @@ An architecture portfolio with a bilingual project gallery and a guided walk thr
 
 ## Live demo
 
-[Open in LocalWP](http://arch-wnetrz.local/) · Requires the matching local site. The screenshots below work directly on GitHub.
+[Open the public demo](https://zevoristudio.pl/realizacje/atelier-formy/) · [Screenshots](#screenshots)
+
+Switch languages and open a project to see the pre-rendered pages.
 
 ## Technologies
 
@@ -34,8 +36,14 @@ Check `/?lang=en&projekt=dom` for its canonical link, language alternatives and 
 
 ## Performance
 
-- [ ] Lighthouse — add a dated screenshot with the URL and device profile.
-- [ ] PageSpeed Insights — add the measurement date, public URL and mobile and desktop screenshots.
+Lighthouse 13.9.1 · 27 December 2026 · [Public demo](https://zevoristudio.pl/realizacje/atelier-formy/)
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | PageSpeed performance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 93 | 100 | 100 | 66 | 1.0 s | 0.004 | [100/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-atelier-formy/tmsjn35bb8xd0x6kqxoipu?form_factor=mobile) |
+| Desktop | 100 | 100 | 100 | 66 | 0.3 s | 0.005 | [100/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-atelier-formy/tmsjn35bb8xd0x6kqxoipu?form_factor=desktop) |
+
+The last column links to separate Google PageSpeed Insights lab runs. All other columns come from one Lighthouse CLI run per device profile. The demo uses `noindex`, which affects the SEO score. These measurements describe the demo homepage and can vary between runs.
 
 ## Installation
 
