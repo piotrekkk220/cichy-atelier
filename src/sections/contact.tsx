@@ -106,7 +106,7 @@ export function Contact() {
           {status ||
             (demo
               ? t('Demo. Formularz nie wysyła wiadomości.', 'Demo. Messages are not sent.')
-              : t('Formularz obsługuje Zevori Studio.', 'Enquiries are handled by Zevori Studio.'))}
+              : t('Wypełnij pola i wyślij zapytanie.', 'Complete the fields to send an enquiry.'))}
         </p>
       </form>
     </section>
