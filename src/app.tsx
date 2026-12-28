@@ -185,8 +185,8 @@ function Home() {
         <Brand />
         <p>
           {t('Projekt koncepcyjny · ', 'Concept project · ')}
-          <a href="https://zevoristudio.pl/">
-            Zevori Studio <Icon name="external" />
+          <a href="https://github.com/piotrekkk220">
+            Piotr Okonek <Icon name="external" />
           </a>
         </p>
         <a className="back-top" href="#start">
